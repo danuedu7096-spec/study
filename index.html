@@ -1,0 +1,2574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro Student Study Planner - Danuka Lakshan Athapaththu</title>
+    <!-- Google Fonts for Premium Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800;900&family=Courier+Prime:wght@700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for beautiful neon indicators -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ==========================================================================
+           1. DESIGN SYSTEM & ROOT VARIABLES (NEON GLASSMORPHISM)
+           ========================================================================== */
+        :root {
+            --bg-color: #060913;
+            --panel-bg: rgba(15, 23, 42, 0.45);
+            --panel-border: rgba(255, 255, 255, 0.08);
+            --panel-border-glow: rgba(0, 242, 254, 0.15);
+            
+            /* Neon Glow Accents */
+            --neon-cyan: #00f2fe;
+            --neon-cyan-glow: rgba(0, 242, 254, 0.6);
+            --neon-purple: #bf55ec;
+            --neon-purple-glow: rgba(191, 85, 236, 0.6);
+            --neon-red: #ff4b5c;
+            --neon-red-glow: rgba(255, 75, 92, 0.8);
+            --neon-orange: #ffb03a;
+            --neon-orange-glow: rgba(255, 176, 58, 0.6);
+            --neon-green: #00e676;
+            --neon-green-glow: rgba(0, 230, 118, 0.6);
+            
+            /* Font Families */
+            --font-display: 'Outfit', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            --font-mono: 'Courier Prime', monospace;
+            
+            --transition-speed: 0.3s;
+        }
+
+        /* Reset & Base Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: #e2e8f0;
+            font-family: var(--font-body);
+            overflow-x: hidden;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* Ambient Dynamic Background Glows */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -20%;
+            left: -20%;
+            width: 140%;
+            height: 140%;
+            background: radial-gradient(circle at 15% 25%, rgba(0, 242, 254, 0.12) 0%, transparent 40%),
+                        radial-gradient(circle at 85% 75%, rgba(191, 85, 236, 0.1) 0%, transparent 45%),
+                        radial-gradient(circle at 50% 50%, rgba(255, 75, 92, 0.06) 0%, transparent 50%);
+            z-index: -2;
+            pointer-events: none;
+            animation: backgroundDrift 20s infinite alternate ease-in-out;
+        }
+
+        @keyframes backgroundDrift {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(-2%, -3%) scale(1.05); }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.8);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(0, 242, 254, 0.3);
+            border-radius: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--neon-cyan);
+            box-shadow: 0 0 10px var(--neon-cyan-glow);
+        }
+
+        /* ==========================================================================
+           2. REUSABLE GLASS COMPONENTS & NEON UTILITIES
+           ========================================================================== */
+        .glass-panel {
+            background: var(--panel-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--panel-border);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.35);
+            transition: all var(--transition-speed) ease;
+        }
+
+        .glass-panel:hover {
+            border-color: rgba(0, 242, 254, 0.25);
+            box-shadow: 0 8px 32px 0 rgba(0, 242, 254, 0.05),
+                        0 0 15px rgba(0, 242, 254, 0.05);
+        }
+
+        .glow-cyan {
+            border-color: rgba(0, 242, 254, 0.4);
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.2);
+        }
+
+        .glow-red-pulse {
+            border-color: rgba(255, 75, 92, 0.5) !important;
+            box-shadow: 0 0 15px rgba(255, 75, 92, 0.25) !important;
+            animation: redAlertPulse 2s infinite alternate ease-in-out;
+        }
+
+        @keyframes redAlertPulse {
+            0% { box-shadow: 0 0 8px rgba(255, 75, 92, 0.2); }
+            100% { box-shadow: 0 0 20px rgba(255, 75, 92, 0.5); }
+        }
+
+        /* Glowing text fonts */
+        .neon-text-cyan {
+            color: #fff;
+            text-shadow: 0 0 5px #fff, 0 0 12px var(--neon-cyan-glow);
+            animation: neonTextPulse 2.5s infinite alternate ease-in-out;
+        }
+
+        .owner-glow {
+            font-family: var(--font-display);
+            font-weight: 800;
+            color: #fff;
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.8),
+                         0 0 10px var(--neon-cyan-glow),
+                         0 0 20px var(--neon-cyan-glow);
+            letter-spacing: 1px;
+            animation: neonTextPulse 2s infinite alternate ease-in-out;
+        }
+
+        @keyframes neonTextPulse {
+            0% {
+                text-shadow: 0 0 4px rgba(255, 255, 255, 0.6), 0 0 10px var(--neon-cyan-glow), 0 0 15px var(--neon-cyan-glow);
+            }
+            100% {
+                text-shadow: 0 0 8px rgba(255, 255, 255, 0.95), 0 0 18px var(--neon-cyan-glow), 0 0 30px var(--neon-cyan-glow), 0 0 40px rgba(191, 85, 236, 0.4);
+            }
+        }
+
+        /* Giant Floating Watermark in Background */
+        .bg-watermark {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-family: var(--font-display);
+            font-size: 7vw;
+            font-weight: 950;
+            color: rgba(255, 255, 255, 0.012);
+            text-transform: uppercase;
+            letter-spacing: 15px;
+            pointer-events: none;
+            z-index: -5;
+            user-select: none;
+            white-space: nowrap;
+            text-shadow: 0 0 40px rgba(0, 242, 254, 0.03), 0 0 90px rgba(191, 85, 236, 0.02);
+            animation: watermarkPulse 12s infinite alternate ease-in-out;
+        }
+
+        @keyframes watermarkPulse {
+            0% {
+                transform: translate(-50%, -50%) scale(0.95) rotate(-3deg);
+                text-shadow: 0 0 40px rgba(0, 242, 254, 0.02), 0 0 80px rgba(191, 85, 236, 0.01);
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(1.05) rotate(3deg);
+                text-shadow: 0 0 70px rgba(0, 242, 254, 0.05), 0 0 140px rgba(191, 85, 236, 0.04);
+            }
+        }
+
+        /* Buttons & Forms */
+        .neon-btn {
+            background: rgba(0, 242, 254, 0.1);
+            color: #fff;
+            border: 1px solid var(--neon-cyan);
+            border-radius: 8px;
+            padding: 10px 20px;
+            font-family: var(--font-display);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-speed) ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-shadow: 0 0 4px var(--neon-cyan-glow);
+            box-shadow: 0 0 10px rgba(0, 242, 254, 0.1);
+        }
+
+        .neon-btn:hover {
+            background: var(--neon-cyan);
+            color: #060913;
+            box-shadow: 0 0 20px var(--neon-cyan-glow);
+            text-shadow: none;
+            transform: translateY(-2px);
+        }
+
+        .neon-btn:active {
+            transform: translateY(0);
+        }
+
+        .neon-btn-red {
+            background: rgba(255, 75, 92, 0.1);
+            border-color: var(--neon-red);
+            text-shadow: 0 0 4px var(--neon-red-glow);
+        }
+
+        .neon-btn-red:hover {
+            background: var(--neon-red);
+            color: white;
+            box-shadow: 0 0 20px var(--neon-red-glow);
+        }
+
+        .form-input {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: #fff;
+            padding: 12px 16px;
+            font-family: var(--font-body);
+            width: 100%;
+            outline: none;
+            transition: all var(--transition-speed) ease;
+        }
+
+        .form-input:focus {
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 12px rgba(0, 242, 254, 0.25);
+            background: rgba(15, 23, 42, 0.85);
+        }
+
+        label {
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #94a3b8;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        /* Badge design */
+        .badge {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: inline-block;
+        }
+
+        .badge-weak {
+            background: rgba(255, 75, 92, 0.15);
+            color: #ff8a95;
+            border: 1px solid var(--neon-red);
+            box-shadow: 0 0 8px rgba(255, 75, 92, 0.2);
+        }
+
+        .badge-medium {
+            background: rgba(255, 176, 58, 0.15);
+            color: #ffd28a;
+            border: 1px solid var(--neon-orange);
+        }
+
+        .badge-strong {
+            background: rgba(0, 230, 118, 0.15);
+            color: #8affc4;
+            border: 1px solid var(--neon-green);
+        }
+
+        /* ==========================================================================
+           3. MAIN LAYOUT AND NAVIGATION
+           ========================================================================== */
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 24px;
+            padding-bottom: 100px; /* Spacer for widgets */
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 24px;
+            margin-bottom: 24px;
+        }
+
+        .logo-section h1 {
+            font-family: var(--font-display);
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-section p {
+            font-size: 0.75rem;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 4px;
+        }
+
+        .controls-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* Language Toggle Switch */
+        .lang-switch {
+            display: flex;
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            padding: 3px;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .lang-btn {
+            padding: 6px 14px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            border-radius: 20px;
+            transition: all var(--transition-speed) ease;
+            color: #94a3b8;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        .lang-btn.active {
+            color: #060913;
+            background: var(--neon-cyan);
+            box-shadow: 0 0 10px var(--neon-cyan-glow);
+        }
+
+        /* Main Navigation Tabs */
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            padding: 6px;
+            background: rgba(15, 23, 42, 0.4);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            margin-bottom: 24px;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+        .nav-tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .tab-link {
+            background: transparent;
+            border: none;
+            color: #94a3b8;
+            padding: 10px 18px;
+            font-family: var(--font-display);
+            font-weight: 700;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all var(--transition-speed) ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+
+        .tab-link:hover {
+            color: white;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .tab-link.active {
+            color: #060913;
+            background: var(--neon-cyan);
+            box-shadow: 0 0 15px var(--neon-cyan-glow);
+            text-shadow: none;
+        }
+
+        .tab-content {
+            display: none;
+            animation: tabFadeIn 0.35s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes tabFadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ==========================================================================
+           4. DASHBOARD DETAILS & COUNTDOWN HERO
+           ========================================================================== */
+        .hero-countdown-container {
+            margin-bottom: 24px;
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 30px;
+        }
+
+        .countdown-digits-wrapper {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .countdown-label {
+            font-family: var(--font-display);
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 3px;
+            font-size: 0.85rem;
+            color: #94a3b8;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .countdown-digits {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .time-block {
+            text-align: center;
+        }
+
+        .time-number {
+            font-family: var(--font-mono);
+            font-size: 3.5rem;
+            font-weight: 700;
+            background: linear-gradient(180deg, #fff 30%, #a5f3fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 15px rgba(0, 242, 254, 0.4);
+            line-height: 1;
+        }
+
+        .time-unit {
+            font-size: 0.7rem;
+            color: #64748b;
+            text-transform: uppercase;
+            margin-top: 4px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .countdown-divider {
+            font-family: var(--font-mono);
+            font-size: 2.5rem;
+            color: rgba(0, 242, 254, 0.4);
+            margin-bottom: 20px;
+        }
+
+        .stats-summary-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border-left: 2px solid rgba(0, 242, 254, 0.3);
+            padding-left: 24px;
+        }
+
+        .stat-item {
+            margin-bottom: 12px;
+        }
+
+        .stat-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .stat-val {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: white;
+        }
+
+        .stat-lbl {
+            font-size: 0.8rem;
+            color: #94a3b8;
+        }
+
+        /* ==========================================================================
+           5. DASHBOARD GRID & APP MODULES
+           ========================================================================== */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 24px;
+        }
+
+        .app-section {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding-bottom: 12px;
+        }
+
+        .section-header h2 {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .subject-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-height: 400px;
+            overflow-y: auto;
+            padding-right: 6px;
+        }
+
+        .subject-card {
+            padding: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(15, 23, 42, 0.5);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all var(--transition-speed) ease;
+        }
+
+        .subject-card:hover {
+            transform: translateX(4px);
+        }
+
+        .subject-info {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .subj-name {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: white;
+        }
+
+        .subj-stats {
+            display: flex;
+            gap: 12px;
+            font-size: 0.8rem;
+            color: #94a3b8;
+        }
+
+        .subj-calc-days {
+            font-family: var(--font-mono);
+            color: var(--neon-cyan);
+            font-weight: 700;
+        }
+
+        .subject-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .delete-btn {
+            background: transparent;
+            border: none;
+            color: #64748b;
+            cursor: pointer;
+            transition: color var(--transition-speed) ease;
+            font-size: 1.1rem;
+        }
+
+        .delete-btn:hover {
+            color: var(--neon-red);
+        }
+
+        .subject-form-panel, .task-form-panel {
+            background: rgba(15, 23, 42, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 12px;
+            padding: 16px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .form-group-full {
+            margin-bottom: 12px;
+        }
+
+        /* Analytics Tab Container */
+        .analytics-container {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-top: 24px;
+        }
+
+        .analysis-cols {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 16px;
+        }
+
+        .analysis-col {
+            padding: 16px;
+            border-radius: 12px;
+            background: rgba(15, 23, 42, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            min-height: 180px;
+        }
+
+        .analysis-col-title {
+            font-family: var(--font-display);
+            font-size: 0.9rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .analysis-item {
+            font-size: 0.85rem;
+            padding: 8px 12px;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            background: rgba(15, 23, 42, 0.6);
+            border-left: 3px solid transparent;
+        }
+
+        /* Timetable / Task Checklist */
+        .task-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-height: 450px;
+            overflow-y: auto;
+            padding-right: 6px;
+        }
+
+        .task-card {
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(15, 23, 42, 0.5);
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all var(--transition-speed) ease;
+        }
+
+        .task-card.completed {
+            opacity: 0.6;
+            border-color: rgba(0, 230, 118, 0.2);
+            background: rgba(15, 23, 42, 0.2);
+        }
+
+        .task-card.completed .task-title-text {
+            text-decoration: line-through;
+            color: #64748b;
+        }
+
+        .task-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-grow: 1;
+        }
+
+        .task-checkbox {
+            cursor: pointer;
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+            border: 2px solid var(--neon-cyan);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: transparent;
+            font-size: 0.75rem;
+            transition: all 0.2s ease;
+        }
+
+        .task-card.completed .task-checkbox {
+            background: var(--neon-green);
+            border-color: var(--neon-green);
+            color: #060913;
+        }
+
+        .task-details {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .task-title-text {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: white;
+        }
+
+        .task-meta-text {
+            font-size: 0.75rem;
+            color: #64748b;
+            display: flex;
+            gap: 10px;
+        }
+
+        .task-time-badge {
+            color: var(--neon-purple);
+        }
+
+        /* ==========================================================================
+           6. PROFESSIONAL DUAL-MODE HUD WIDGET
+           ========================================================================== */
+        /* Desktop Mode Floating Widget */
+        .hud-widget {
+            position: fixed;
+            z-index: 9999;
+            width: 320px;
+            background: rgba(10, 17, 34, 0.85);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid rgba(0, 242, 254, 0.35);
+            border-radius: 16px;
+            box-shadow: 0 0 30px rgba(0, 242, 254, 0.25),
+                        inset 0 0 15px rgba(255, 255, 255, 0.05);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s ease;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Position handles & initial load states */
+        .hud-widget.desktop-hud {
+            top: 100px;
+            right: 24px;
+            cursor: grab;
+        }
+
+        .hud-widget.minimized {
+            width: 75px !important;
+            height: 75px !important;
+            border-radius: 50% !important;
+            aspect-ratio: 1/1;
+            align-items: center;
+            justify-content: center;
+            border-color: var(--neon-purple);
+            box-shadow: 0 0 25px rgba(191, 85, 236, 0.4);
+            cursor: pointer;
+        }
+
+        .hud-widget.minimized .hud-content,
+        .hud-widget.minimized .hud-header-title {
+            display: none;
+        }
+
+        .hud-widget.minimized .hud-minimized-view {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            width: 100%;
+        }
+
+        .hud-minimized-view {
+            display: none;
+        }
+
+        .hud-minimized-days {
+            font-family: var(--font-mono);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            text-shadow: 0 0 10px var(--neon-purple-glow);
+            line-height: 1;
+        }
+
+        .hud-minimized-lbl {
+            font-size: 0.55rem;
+            color: #94a3b8;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .hud-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            background: rgba(0, 0, 0, 0.3);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .hud-header-title {
+            font-family: var(--font-display);
+            font-size: 0.8rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #a5f3fc;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .hud-window-controls {
+            display: flex;
+            gap: 6px;
+        }
+
+        .hud-ctrl-btn {
+            background: transparent;
+            border: none;
+            color: #64748b;
+            cursor: pointer;
+            font-size: 0.8rem;
+            padding: 2px;
+            transition: color 0.2s ease;
+        }
+
+        .hud-ctrl-btn:hover {
+            color: white;
+        }
+
+        .hud-content {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .hud-countdown {
+            text-align: center;
+            padding: 12px;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 8px;
+            border: 1px solid rgba(0, 242, 254, 0.1);
+        }
+
+        .hud-countdown-val {
+            font-family: var(--font-mono);
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--neon-cyan);
+            text-shadow: 0 0 8px var(--neon-cyan-glow);
+        }
+
+        .hud-info-card {
+            font-size: 0.8rem;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            padding: 10px;
+            background: rgba(15, 23, 42, 0.4);
+            border-radius: 8px;
+            border-left: 3px solid var(--neon-purple);
+        }
+
+        .hud-info-item {
+            display: flex;
+            justify-content: space-between;
+            color: #94a3b8;
+        }
+
+        .hud-info-val {
+            font-weight: 700;
+            color: white;
+        }
+
+        .hud-alert-subj {
+            border-left-color: var(--neon-red);
+            animation: widgetRedAlert 2s infinite alternate;
+        }
+
+        @keyframes widgetRedAlert {
+            0% { border-left-color: rgba(255, 75, 92, 0.4); }
+            100% { border-left-color: var(--neon-red); }
+        }
+
+        /* Mobile Mode HUD Widget - Docked Footer Banner */
+        .hud-widget.mobile-hud {
+            display: none;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Toggle HUD Trigger button on screen bottom-right if completely closed */
+        .hud-launcher-btn {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 9998;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(10, 17, 34, 0.85);
+            border: 1px solid var(--neon-cyan);
+            box-shadow: 0 0 15px var(--neon-cyan-glow);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            transform: scale(0);
+            opacity: 0;
+        }
+
+        .hud-launcher-btn.visible {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        .hud-launcher-btn:hover {
+            box-shadow: 0 0 25px var(--neon-cyan);
+            transform: scale(1.1);
+        }
+
+        /* ==========================================================================
+           7. ONBOARDING WIZARD MODAL
+           ========================================================================== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(4, 6, 11, 0.85);
+            backdrop-filter: blur(10px);
+            z-index: 100000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        .modal-overlay.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-card {
+            width: 100%;
+            max-width: 500px;
+            padding: 32px;
+            transform: scale(0.9);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .modal-overlay.visible .modal-card {
+            transform: scale(1);
+        }
+
+        .modal-header {
+            text-align: center;
+        }
+
+        .modal-header h2 {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: white;
+            margin-bottom: 8px;
+        }
+
+        .modal-header p {
+            font-size: 0.9rem;
+            color: #94a3b8;
+        }
+
+        /* Reset confirmation modal */
+        .confirm-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(4, 6, 11, 0.9);
+            backdrop-filter: blur(5px);
+            z-index: 100001;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            display: none;
+        }
+
+        .confirm-card {
+            max-width: 400px;
+            padding: 24px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .confirm-title {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--neon-red);
+        }
+
+        .confirm-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        /* ==========================================================================
+           8. RESPONSIVE DESIGN (PC & MOBILE)
+           ========================================================================== */
+        @media (max-width: 1024px) {
+            .hero-countdown-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .stats-summary-card {
+                border-left: none;
+                border-top: 2px solid rgba(0, 242, 254, 0.3);
+                padding-left: 0;
+                padding-top: 16px;
+                flex-direction: row;
+                justify-content: space-around;
+            }
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-container {
+                padding: 16px;
+                padding-bottom: 120px;
+            }
+
+            header {
+                flex-direction: column;
+                gap: 16px;
+                text-align: center;
+                padding: 16px 8px;
+            }
+
+            .logo-section h1 {
+                justify-content: center;
+            }
+
+            .countdown-digits {
+                justify-content: center;
+                gap: 8px;
+            }
+
+            .time-number {
+                font-size: 2.2rem;
+            }
+
+            .time-unit {
+                font-size: 0.6rem;
+            }
+
+            .countdown-divider {
+                font-size: 1.8rem;
+            }
+
+            .analysis-cols {
+                grid-template-columns: 1fr;
+            }
+
+            /* Transform floating widget to fixed footer bar on mobile */
+            .hud-widget.desktop-hud {
+                display: none !important; /* Hide desktop version */
+            }
+
+            .hud-widget.mobile-hud {
+                display: flex !important; /* Show mobile version */
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                width: 100vw;
+                border-radius: 16px 16px 0 0;
+                border: none;
+                border-top: 1px solid rgba(0, 242, 254, 0.4);
+                box-shadow: 0 -5px 25px rgba(0, 242, 254, 0.2);
+                z-index: 9999;
+                top: auto !important;
+                right: auto !important;
+                transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+                transform: translateY(calc(100% - 60px)); /* Peak-out only header height */
+            }
+
+            .hud-widget.mobile-hud.expanded {
+                transform: translateY(0);
+            }
+
+            .hud-widget.mobile-hud .hud-header {
+                cursor: pointer;
+                height: 60px;
+                padding: 0 20px;
+            }
+
+            .hud-widget.mobile-hud .hud-content {
+                padding: 20px;
+                background: rgba(6, 9, 19, 0.95);
+                max-height: 75vh;
+                overflow-y: auto;
+            }
+
+            .hud-widget.mobile-hud .hud-window-controls {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Canvas & Watermark for Background Animation -->
+    <canvas id="bg-canvas" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -3; pointer-events: none;"></canvas>
+    <div class="bg-watermark">DANUKA LAKSHAN</div>
+
+    <!-- 1. Bilingual Language Storage & Header Elements -->
+    <div class="main-container">
+        
+        <header class="glass-panel">
+            <div class="logo-section">
+                <h1 class="owner-glow"><i class="fa-solid fa-graduation-cap"></i> DANUKA STUDY PLANNER</h1>
+                <p id="owner-signature" class="neon-text-cyan">By Danuka Lakshan Athapaththu</p>
+            </div>
+            
+            <div class="controls-section">
+                <!-- Lang Toggle -->
+                <div class="lang-switch" id="langToggle">
+                    <button class="lang-btn active" id="btnEN" onclick="changeLanguage('en')">EN</button>
+                    <button class="lang-btn" id="btnSI" onclick="changeLanguage('si')">සිංහල</button>
+                </div>
+                <!-- HUD Switch -->
+                <button class="neon-btn" onclick="toggleHudVisibility()" id="btnToggleHud" data-translate="widgetTitle">
+                    <i class="fa-solid fa-display"></i> HUD Widget
+                </button>
+                <!-- Reset System -->
+                <button class="neon-btn neon-btn-red" onclick="showResetConfirm()" id="btnReset" title="Reset All Data">
+                    <i class="fa-solid fa-trash-can"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Navigation Tab Links -->
+        <nav class="nav-tabs">
+            <button class="tab-link active" onclick="switchTab('tab-overview')" id="navTabOverview">
+                <i class="fa-solid fa-house"></i> <span data-translate="tabOverview">Overview</span>
+            </button>
+            <button class="tab-link" onclick="switchTab('tab-subjects')" id="navTabSubjects">
+                <i class="fa-solid fa-book"></i> <span data-translate="tabSubjects">Subject Planner</span>
+            </button>
+            <button class="tab-link" onclick="switchTab('tab-timetable')" id="navTabTimetable">
+                <i class="fa-solid fa-calendar-days"></i> <span data-translate="tabTimetable">Daily Timetable</span>
+            </button>
+        </nav>
+
+        <!-- Tab 1: Overview & HUD -->
+        <div id="tab-overview" class="tab-content active">
+            <!-- 2. Countdown Hero Section -->
+            <section class="hero-countdown-container glass-panel glow-cyan">
+                <div class="countdown-digits-wrapper">
+                    <span class="countdown-label" id="lblCountdownLabel">
+                        <i class="fa-solid fa-hourglass-half fa-spin"></i> Exam Countdown
+                    </span>
+                    <div class="countdown-digits">
+                        <div class="time-block">
+                            <div class="time-number" id="daysVal">00</div>
+                            <div class="time-unit" data-translate="daysLeft">Days Remaining</div>
+                        </div>
+                        <div class="countdown-divider">:</div>
+                        <div class="time-block">
+                            <div class="time-number" id="hoursVal">00</div>
+                            <div class="time-unit" data-translate="hoursLeft">Hours</div>
+                        </div>
+                        <div class="countdown-divider">:</div>
+                        <div class="time-block">
+                            <div class="time-number" id="minsVal">00</div>
+                            <div class="time-unit" data-translate="minutesLeft">Minutes</div>
+                        </div>
+                        <div class="countdown-divider">:</div>
+                        <div class="time-block">
+                            <div class="time-number" id="secsVal">00</div>
+                            <div class="time-unit" data-translate="secondsLeft">Seconds</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="stats-summary-card">
+                    <div class="stat-item">
+                        <div class="stat-lbl" data-translate="onboardingTitle">Active Student Plan</div>
+                        <div class="stat-val text-gradient" id="dashboardStudentName">Loading...</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-lbl" data-translate="examCountdown">Exam Target</div>
+                        <div class="stat-val" id="dashboardExamTitle">Loading...</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-lbl" data-translate="daysPerSubject">Allocated Time Per Subject</div>
+                        <div class="stat-val neon-text-cyan" id="dashboardDaysPerSubj">-</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Guide and Widget management panel -->
+            <div class="glass-panel app-section" style="margin-top: 24px;">
+                <div class="section-header">
+                    <h2><i class="fa-solid fa-circle-info" style="color: var(--neon-cyan);"></i> Quick Guide & Settings</h2>
+                </div>
+                <p style="font-size: 0.9rem; color: #94a3b8; line-height: 1.6; margin-top: 8px;">
+                    Welcome to your study control center. You can manage your subjects, assign difficulty priorities, calculate time balances, and add timetable tasks using the navigation tabs above.
+                </p>
+                <div style="display: flex; gap: 15px; margin-top: 15px; flex-wrap: wrap;">
+                    <div style="flex: 1; min-width: 250px; background: rgba(15, 23, 42, 0.4); border-radius: 10px; padding: 16px; border: 1px solid rgba(255, 255, 255, 0.04);">
+                        <h4 style="color: var(--neon-cyan); font-family: var(--font-display); margin-bottom: 8px;"><i class="fa-solid fa-desktop"></i> Desktop HUD Widget</h4>
+                        <p style="font-size: 0.8rem; color: #64748b;">
+                            Click the "HUD Widget" button in the top right header to toggle the floating countdown. You can click and drag it anywhere on your desktop screen! Click minimize to shrink it to a tiny circular badge.
+                        </p>
+                    </div>
+                    <div style="flex: 1; min-width: 250px; background: rgba(15, 23, 42, 0.4); border-radius: 10px; padding: 16px; border: 1px solid rgba(255, 255, 255, 0.04);">
+                        <h4 style="color: var(--neon-purple); font-family: var(--font-display); margin-bottom: 8px;"><i class="fa-solid fa-scale-balanced"></i> Pro Subject Weighting</h4>
+                        <p style="font-size: 0.8rem; color: #64748b;">
+                            Harder subjects need more time. Assign difficulty levels when creating subjects to allocate relative time budgets instead of flat splits!
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 2: Subjects & Analytics -->
+        <div id="tab-subjects" class="tab-content">
+            <main class="dashboard-grid">
+                <!-- Subject Add/Delete Section -->
+                <section class="glass-panel app-section">
+                    <div class="section-header">
+                        <h2 data-translate="addSubjectTitle"><i class="fa-solid fa-book"></i> Subject Planner</h2>
+                        <span class="badge badge-strong" id="lblSubjectCount">0 Subjects</span>
+                    </div>
+
+                    <!-- Subject Input Fields -->
+                    <div class="subject-form-panel">
+                        <div class="form-row" style="grid-template-columns: 1.2fr 0.8fr 1fr;">
+                            <div>
+                                <label for="txtSubjectName" data-translate="subjectNamePlaceholder">Subject Name</label>
+                                <input type="text" id="txtSubjectName" class="form-input" placeholder="Chemistry, Physics, Maths...">
+                            </div>
+                            <div>
+                                <label for="txtPrevMarks" data-translate="prevMarksLabel">Previous Mark (0-100)</label>
+                                <input type="number" id="txtPrevMarks" min="0" max="100" class="form-input" placeholder="75">
+                            </div>
+                            <div>
+                                <label for="selSubjectPriority" data-translate="priorityLabel">Priority / Difficulty</label>
+                                <select id="selSubjectPriority" class="form-input" style="background-color: #0b0f19;">
+                                    <option value="1" data-translate="priorityLow">Easy (1x Time)</option>
+                                    <option value="2" selected data-translate="priorityMedium">Medium (2x Time)</option>
+                                    <option value="3" data-translate="priorityHigh">Hard (3x Time)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button class="neon-btn" style="width: 100%; margin-top: 12px;" onclick="addNewSubject()" id="btnAddSubject">
+                            <i class="fa-solid fa-plus"></i> <span data-translate="addSubjectBtn">Add Subject</span>
+                        </button>
+                    </div>
+
+                    <!-- Subject List Container -->
+                    <div class="subject-grid" id="subjectGrid">
+                        <!-- Filled Dynamically -->
+                    </div>
+                </section>
+
+                <!-- Category Wise Subject Strength Analyzer -->
+                <section class="glass-panel app-section">
+                    <div class="section-header">
+                        <h2 data-translate="subjectAnalysisTitle"><i class="fa-solid fa-chart-line"></i> Weakness Category Analyzer</h2>
+                    </div>
+
+                    <div class="analytics-container">
+                        <div class="analysis-cols">
+                            
+                            <!-- Weak subjects column -->
+                            <div class="analysis-col" style="border-top: 3px solid var(--neon-red);">
+                                <div class="analysis-col-title" style="color: var(--neon-red);">
+                                    <i class="fa-solid fa-triangle-exclamation"></i>
+                                    <span data-translate="weakCategory">Critical Focus (Weak)</span>
+                                </div>
+                                <div class="analysis-list" id="analysisWeakList" style="display: flex; flex-direction: column; gap: 8px;">
+                                    <!-- Dynamic content -->
+                                </div>
+                            </div>
+                            
+                            <!-- Average subjects column -->
+                            <div class="analysis-col" style="border-top: 3px solid var(--neon-orange);">
+                                <div class="analysis-col-title" style="color: var(--neon-orange);">
+                                    <i class="fa-solid fa-bolt"></i>
+                                    <span data-translate="mediumCategory">Moderate (Average)</span>
+                                </div>
+                                <div class="analysis-list" id="analysisMediumList" style="display: flex; flex-direction: column; gap: 8px;">
+                                    <!-- Dynamic content -->
+                                </div>
+                            </div>
+
+                            <!-- Strong subjects column -->
+                            <div class="analysis-col" style="border-top: 3px solid var(--neon-green);">
+                                <div class="analysis-col-title" style="color: var(--neon-green);">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    <span data-translate="strongCategory">Maintenance (Strong)</span>
+                                </div>
+                                <div class="analysis-list" id="analysisStrongList" style="display: flex; flex-direction: column; gap: 8px;">
+                                    <!-- Dynamic content -->
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <!-- Tab 3: Timetable & Schedule -->
+        <div id="tab-timetable" class="tab-content">
+            <main class="dashboard-grid">
+                <!-- Add Task Form -->
+                <section class="glass-panel app-section">
+                    <div class="section-header">
+                        <h2><i class="fa-solid fa-calendar-plus"></i> Add Daily Task</h2>
+                    </div>
+                    
+                    <div class="task-form-panel" style="background: none; border: none; padding: 0;">
+                        <div class="form-group-full" style="margin-bottom: 12px;">
+                            <label for="txtTaskName" data-translate="taskNamePlaceholder">What will you study?</label>
+                            <input type="text" id="txtTaskName" class="form-input" placeholder="MCQ Paper discussion, Chapter reading...">
+                        </div>
+                        
+                        <div class="form-row">
+                            <div>
+                                <label for="txtTaskDate" data-translate="taskDateLabel">Date</label>
+                                <input type="date" id="txtTaskDate" class="form-input">
+                            </div>
+                            <div>
+                                <label for="selTaskSubject" data-translate="addSubjectTitle">Select Subject</label>
+                                <select id="selTaskSubject" class="form-input" style="background-color: #0b0f19;">
+                                    <!-- Options generated dynamically -->
+                                    <option value="" data-translate="subjectNamePlaceholder">Choose Subject...</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row" style="margin-top: 12px;">
+                            <div>
+                                <label for="txtStartTime" data-translate="startTimeLabel">Start Time</label>
+                                <input type="time" id="txtStartTime" class="form-input">
+                            </div>
+                            <div>
+                                <label for="txtEndTime" data-translate="endTimeLabel">End Time</label>
+                                <input type="time" id="txtEndTime" class="form-input">
+                            </div>
+                        </div>
+
+                        <button class="neon-btn" style="width: 100%; margin-top: 16px;" onclick="addNewTask()">
+                            <i class="fa-solid fa-calendar-plus"></i> <span data-translate="addTaskBtn">Add to Schedule</span>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Timetable list -->
+                <section class="glass-panel app-section">
+                    <div class="section-header">
+                        <h2 data-translate="timetableTitle"><i class="fa-solid fa-calendar-days"></i> Daily Tasks & Schedule</h2>
+                        <span class="badge badge-medium" id="lblTaskProgress">0/0 Done</span>
+                    </div>
+
+                    <!-- Timetable checklist -->
+                    <div class="task-list" id="taskListContainer">
+                        <!-- Dynamic items -->
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- 4. PROFILE ONBOARDING WIZARD MODAL -->
+    <div class="modal-overlay" id="onboardingModal">
+        <div class="modal-card glass-panel glow-cyan">
+            <div class="modal-header">
+                <h2 data-translate="onboardingTitle">Setup Study Profile</h2>
+                <p data-translate="onboardingSubtitle">Initialize your details and countdown target.</p>
+            </div>
+            
+            <div class="form-group-full">
+                <label for="onboardStudentName" data-translate="studentNamePlaceholder">Student Name</label>
+                <input type="text" id="onboardStudentName" class="form-input" placeholder="e.g. Danuka Lakshan">
+            </div>
+
+            <div class="form-group-full">
+                <label for="onboardExamName" data-translate="examNamePlaceholder">Exam Name</label>
+                <input type="text" id="onboardExamName" class="form-input" placeholder="e.g. G.C.E. Advanced Level">
+            </div>
+
+            <div class="form-group-full">
+                <label for="onboardExamDate" data-translate="examDateLabel">Exam Date</label>
+                <input type="date" id="onboardExamDate" class="form-input">
+            </div>
+
+            <button class="neon-btn" style="width: 100%; padding: 14px;" onclick="saveOnboardingData()">
+                <i class="fa-solid fa-check-double"></i> <span data-translate="saveProfileBtn">Create Profile</span>
+            </button>
+
+            <!-- Small watermark in onboarding -->
+            <p style="text-align: center; font-size: 0.7rem; color: #475569; margin-top: 10px;">
+                Danuka Lakshan Study Planner Core Setup
+            </p>
+        </div>
+    </div>
+
+    <!-- 5. DRAGGABLE DESKTOP HUD COUNTDOWN WIDGET -->
+    <div class="hud-widget desktop-hud" id="desktopWidget">
+        <div class="hud-header" id="hudDragHandle">
+            <span class="hud-header-title">
+                <i class="fa-solid fa-radar fa-pulse" style="color: var(--neon-cyan);"></i>
+                <span data-translate="widgetTitle">Exam HUD</span>
+            </span>
+            <div class="hud-window-controls">
+                <button class="hud-ctrl-btn" onclick="toggleHudMinimize()" title="Minimize" id="hudMinBtn">
+                    <i class="fa-regular fa-window-minimize"></i>
+                </button>
+                <button class="hud-ctrl-btn" onclick="toggleHudVisibility()" title="Close">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+        </div>
+        
+        <div class="hud-content">
+            <div class="hud-countdown">
+                <div class="hud-countdown-val" id="hudTimeVal">00d 00h 00m</div>
+                <div style="font-size: 0.6rem; color: #64748b; text-transform: uppercase; font-weight: 700; margin-top: 4px;" data-translate="examCountdown">Time Remaining</div>
+            </div>
+
+            <!-- Active focus Alert -->
+            <div class="hud-info-card hud-alert-subj" id="hudAlertCard">
+                <div style="font-weight: 700; color: var(--neon-red); margin-bottom: 4px; font-size: 0.75rem;">
+                    <i class="fa-solid fa-triangle-exclamation"></i> <span data-translate="weakCategory">Critical Focus</span>
+                </div>
+                <div class="hud-info-item">
+                    <span data-translate="subjectNamePlaceholder">Subject:</span>
+                    <span class="hud-info-val" id="hudWeakSubjName">-</span>
+                </div>
+                <div class="hud-info-item">
+                    <span data-translate="prevMarksLabel">Past Mark:</span>
+                    <span class="hud-info-val" id="hudWeakSubjMarks">-</span>
+                </div>
+            </div>
+
+            <!-- Calculated days statistics -->
+            <div class="hud-info-card" style="border-left-color: var(--neon-cyan);">
+                <div class="hud-info-item">
+                    <span data-translate="daysPerSubject">Days per Subject:</span>
+                    <span class="hud-info-val" id="hudDaysPerSubjVal" style="color: var(--neon-cyan);">-</span>
+                </div>
+                <div class="hud-info-item">
+                    <span data-translate="totalSubjects">Total Subjects:</span>
+                    <span class="hud-info-val" id="hudTotalSubjVal">-</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Minimized view indicator overlay -->
+        <div class="hud-minimized-view" onclick="toggleHudMinimize()">
+            <div class="hud-minimized-days" id="hudMinDays">00</div>
+            <div class="hud-minimized-lbl" data-translate="daysLeft">Days</div>
+        </div>
+    </div>
+
+    <!-- 6. MOBILE FIXED BOTTOM HUD DRAWER WIDGET -->
+    <div class="hud-widget mobile-hud" id="mobileWidget">
+        <div class="hud-header" onclick="toggleMobileHudExpand()">
+            <span class="hud-header-title">
+                <i class="fa-solid fa-cubes" style="color: var(--neon-purple);"></i>
+                <span id="mobileWidgetHeaderTitle">Exam HUD</span>
+            </span>
+            <div class="hud-window-controls">
+                <button class="hud-ctrl-btn">
+                    <i class="fa-solid fa-chevron-up" id="mobileChevron"></i>
+                </button>
+            </div>
+        </div>
+        <div class="hud-content">
+            <div class="hud-countdown">
+                <div class="hud-countdown-val" id="mobHudTimeVal">00d 00h 00m</div>
+                <div style="font-size: 0.6rem; color: #64748b; text-transform: uppercase; font-weight: 700; margin-top: 4px;" data-translate="examCountdown">Time Remaining</div>
+            </div>
+
+            <div class="hud-info-card hud-alert-subj" id="mobHudAlertCard">
+                <div style="font-weight: 700; color: var(--neon-red); margin-bottom: 4px; font-size: 0.75rem;">
+                    <i class="fa-solid fa-triangle-exclamation"></i> <span data-translate="weakCategory">Critical Focus</span>
+                </div>
+                <div class="hud-info-item">
+                    <span data-translate="subjectNamePlaceholder">Subject:</span>
+                    <span class="hud-info-val" id="mobHudWeakSubj">-</span>
+                </div>
+            </div>
+
+            <div class="hud-info-card" style="border-left-color: var(--neon-cyan);">
+                <div class="hud-info-item">
+                    <span data-translate="daysPerSubject">Days per Subject:</span>
+                    <span class="hud-info-val" id="mobHudDaysPerSubj" style="color: var(--neon-cyan);">-</span>
+                </div>
+            </div>
+            
+            <button class="neon-btn neon-btn-red" style="width: 100%; margin-top: 10px;" onclick="toggleHudVisibility()">
+                <i class="fa-solid fa-eye-slash"></i> <span data-translate="widgetClose">Close Widget</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Toggle widget floating launcher btn -->
+    <div class="hud-launcher-btn" id="hudLauncher" onclick="toggleHudVisibility()" title="Show Hud Widget">
+        <i class="fa-solid fa-desktop"></i>
+    </div>
+
+    <!-- Reset Confirm Modal Overlay -->
+    <div class="confirm-modal-overlay" id="confirmModal">
+        <div class="confirm-card glass-panel" style="border-color: var(--neon-red);">
+            <div class="confirm-title">
+                <i class="fa-solid fa-triangle-exclamation fa-fade"></i> Clear All Data?
+            </div>
+            <p style="font-size: 0.85rem; color: #cbd5e1;">
+                This action is permanent. All profile information, subject lists, target dates, and task timetables will be deleted.
+            </p>
+            <div class="confirm-actions">
+                <button class="neon-btn" onclick="closeResetConfirm()" style="border-color: #64748b; color: #cbd5e1;">Cancel</button>
+                <button class="neon-btn neon-btn-red" onclick="resetSystem()">Confirm Clear</button>
+            </div>
+        </div>
+    <!-- ==========================================================================
+       9. APPLICATION LOGIC & TRANSLATION DICTIONARY
+       ========================================================================== -->
+    <script>
+        // Translate Dictionary
+        const translations = {
+            en: {
+                appTitle: "Ultimate Student Study Planner",
+                ownerBranding: "By Danuka Lakshan Athapaththu",
+                onboardingTitle: "Setup Study Profile",
+                onboardingSubtitle: "Initialize your details and countdown target.",
+                studentNamePlaceholder: "Student Name",
+                examNamePlaceholder: "Exam Name",
+                examDateLabel: "Exam Date",
+                saveProfileBtn: "Create Profile",
+                editProfileBtn: "Edit Profile",
+                daysLeft: "Days Remaining",
+                hoursLeft: "Hours",
+                minutesLeft: "Minutes",
+                secondsLeft: "Seconds",
+                daysPerSubject: "Days Per Subject",
+                totalSubjects: "Total Subjects",
+                examCountdown: "Exam Target",
+                addSubjectTitle: "Subject Planner",
+                subjectNamePlaceholder: "Subject Name",
+                prevMarksLabel: "Previous Mark (0-100)",
+                addSubjectBtn: "Add Subject",
+                timetableTitle: "Daily Tasks & Schedule",
+                taskNamePlaceholder: "What will you study?",
+                taskDateLabel: "Date",
+                startTimeLabel: "Start Time",
+                endTimeLabel: "End Time",
+                addTaskBtn: "Add to Schedule",
+                weakCategory: "Critical Focus (Weak)",
+                mediumCategory: "Moderate (Average)",
+                strongCategory: "Maintenance (Strong)",
+                highEffort: "High Effort Required (Red Alert)",
+                mediumEffort: "Medium Effort Required",
+                lowEffort: "Maintenance Mode",
+                subjectAnalysisTitle: "Weakness Category Analyzer",
+                welcomeBack: "Welcome back,",
+                daysRemainingText: "days remaining for",
+                widgetTitle: "HUD Widget",
+                widgetMinimize: "Minimize",
+                widgetExpand: "Expand",
+                widgetClose: "Close Widget",
+                resetProfileBtn: "Reset Data",
+                noSubjects: "No subjects added yet.",
+                noTasks: "No study tasks scheduled yet.",
+                completed: "Completed",
+                pending: "Pending",
+                credits: "Designed & Built for Danuka Lakshan Athapaththu",
+                tabOverview: "Overview",
+                tabSubjects: "Subject Planner",
+                tabTimetable: "Daily Timetable",
+                priorityLabel: "Priority / Difficulty",
+                priorityLow: "Easy (1x Time)",
+                priorityMedium: "Medium (2x Time)",
+                priorityHigh: "Hard (3x Time)"
+            },
+            si: {
+                appTitle: "සිසු අධ්‍යයන සැලසුම්කරු (Study Planner)",
+                ownerBranding: "නිර්මාණය: ධනුක ලක්ෂාන් අතපත්තු",
+                onboardingTitle: "ඔබේ විභාග සැලසුම සකසන්න",
+                onboardingSubtitle: "විභාග කාලසටහන ක්‍රමානුකූලව සැකසීමට කරුණාකර තොරතුරු ඇතුළත් කරන්න.",
+                studentNamePlaceholder: "සිසුවාගේ නම",
+                examNamePlaceholder: "විභාගයේ නම",
+                examDateLabel: "විභාගය පවත්වන දිනය",
+                saveProfileBtn: "සැලසුම සකසන්න",
+                editProfileBtn: "පැතිකඩ වෙනස් කරන්න",
+                daysLeft: "ඉතිරි දින ගණන",
+                hoursLeft: "පැය ගණන",
+                minutesLeft: "මිනිත්තු",
+                secondsLeft: "තත්පර",
+                daysPerSubject: "විෂයකට ලැබෙන දින",
+                totalSubjects: "මුළු විෂයයන් ගණන",
+                examCountdown: "විභාග ඉලක්කය",
+                addSubjectTitle: "විෂයයන් කළමනාකරණය",
+                subjectNamePlaceholder: "විෂයයේ නම",
+                prevMarksLabel: "පෙර ලකුණු (0-100)",
+                addSubjectBtn: "විෂය ඇතුළත් කරන්න",
+                timetableTitle: "දෛනික කාලසටහන සහ වැඩ",
+                taskNamePlaceholder: "පාඩම් කිරීමට සැලසුම් කරන කොටස",
+                taskDateLabel: "දිනය",
+                startTimeLabel: "ආරම්භක වේලාව",
+                endTimeLabel: "අවසන් වන වේලාව",
+                addTaskBtn: "කාලසටහනට එක් කරන්න",
+                weakCategory: "විශේෂ අවධානය (දුර්වල)",
+                mediumCategory: "සාමාන්‍ය අවධානය (මධ්‍යම)",
+                strongCategory: "පවත්වාගෙන යාම (දක්ෂ)",
+                highEffort: "ලොකු උත්සාහයක් අවශ්‍යයි! (රතු අවදානම)",
+                mediumEffort: "සාමාන්‍ය මහන්සියක් අවශ්‍යයි",
+                lowEffort: "පවත්වාගෙන යාම සෑහේ",
+                subjectAnalysisTitle: "විෂයයන් වර්ගීකරණ විශ්ලේෂකය",
+                welcomeBack: "සාදරයෙන් පිළිගනිමු,",
+                daysRemainingText: "විභාගයට ඉතිරි දින ගණන:",
+                widgetTitle: "කවුන්ටර HUD",
+                widgetMinimize: "හකුලන්න",
+                widgetExpand: "දිග හරින්න",
+                widgetClose: "කවුන්ටරය සඟවන්න",
+                resetProfileBtn: "පද්ධතිය නැවත සකසන්න",
+                noSubjects: "තවමත් විෂයයන් ඇතුළත් කර නැත.",
+                noTasks: "තවමත් වැඩ සැලසුම් කර නැත.",
+                completed: "නිම කරන ලදී",
+                pending: "කරමින් පවතී",
+                credits: "ධනුක ලක්ෂාන් අතපත්තු වෙනුවෙන් සැලසුම් කරන ලදී",
+                tabOverview: "දළ විශ්ලේෂණය",
+                tabSubjects: "විෂය සැලසුම්කරු",
+                tabTimetable: "දෛනික කාලසටහන",
+                priorityLabel: "අපහසුතා මට්ටම",
+                priorityLow: "පහසු (1x කාලය)",
+                priorityMedium: "සාමාන්‍ය (2x කාලය)",
+                priorityHigh: "අමාරු (3x කාලය)"
+            }
+        };
+
+        // State variables
+        let appState = {
+            profile: null,        // { studentName, examName, examDate }
+            subjects: [],        // Array of { id, name, prevMarks, difficulty }
+            tasks: [],           // Array of { id, title, date, subject, startTime, endTime, completed }
+            currentLang: 'en',   // 'en' or 'si'
+            currentTab: 'tab-overview', // Active tab panel ID
+            hudVisible: true,    // HUD widget display status
+            hudMinimized: false,  // HUD minimized state
+            mobHudExpanded: false // Mobile HUD expanded state
+        };
+
+        // On initialization
+        window.addEventListener('DOMContentLoaded', () => {
+            loadStateFromStorage();
+            setupDraggableWidget();
+            startCountdownTimer();
+            applyTranslations();
+            updateDashboardDOM();
+            initBackgroundParticles();
+            
+            // Set minimum date for input to today
+            const todayStr = new Date().toISOString().split('T')[0];
+            document.getElementById('txtTaskDate').min = todayStr;
+        });
+
+        // 1. Data Management & Storage
+        function loadStateFromStorage() {
+            const savedState = localStorage.getItem('study_planner_state');
+            if (savedState) {
+                try {
+                    appState = JSON.parse(savedState);
+                    // Ensure structural integrity
+                    if (!appState.subjects) appState.subjects = [];
+                    if (!appState.tasks) appState.tasks = [];
+                    if (!appState.currentLang) appState.currentLang = 'en';
+                    if (!appState.currentTab) appState.currentTab = 'tab-overview';
+                    if (appState.hudVisible === undefined) appState.hudVisible = true;
+                    if (appState.hudMinimized === undefined) appState.hudMinimized = false;
+                } catch (e) {
+                    console.error("Error reading study planner storage state", e);
+                }
+            }
+
+            // If no profile onboarding info, trigger the onboarding modal overlay
+            if (!appState.profile) {
+                const onboardModal = document.getElementById('onboardingModal');
+                onboardModal.classList.add('visible');
+            } else {
+                document.getElementById('onboardingModal').classList.remove('visible');
+            }
+
+            // Sync Tab UI state
+            switchTab(appState.currentTab);
+
+            // Sync HUD visibility toggles
+            syncHudDOMStates();
+        }
+
+        function saveStateToStorage() {
+            localStorage.setItem('study_planner_state', JSON.stringify(appState));
+        }
+
+        // Tab Switching Engine
+        function switchTab(tabId) {
+            // Hide all tab content
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            // Reset active state for all links
+            document.querySelectorAll('.tab-link').forEach(link => {
+                link.classList.remove('active');
+            });
+
+            // Show selected panel
+            const targetContent = document.getElementById(tabId);
+            if (targetContent) {
+                targetContent.classList.add('active');
+            }
+
+            // Highlight tab link
+            const linkId = 'navTab' + tabId.split('-')[1].charAt(0).toUpperCase() + tabId.split('-')[1].slice(1);
+            const targetLink = document.getElementById(linkId);
+            if (targetLink) {
+                targetLink.classList.add('active');
+            }
+
+            appState.currentTab = tabId;
+            saveStateToStorage();
+        }
+
+        // 2. Onboarding profile registration
+        function saveOnboardingData() {
+            const name = document.getElementById('onboardStudentName').value.trim();
+            const exam = document.getElementById('onboardExamName').value.trim();
+            const dateVal = document.getElementById('onboardExamDate').value; // date format YYYY-MM-DD
+
+            if (!name || !exam || !dateVal) {
+                alert(appState.currentLang === 'en' ? 'Please fill all onboarding fields!' : 'කරුණාකර සියලුම තොරතුරු ඇතුළත් කරන්න!');
+                return;
+            }
+
+            appState.profile = {
+                studentName: name,
+                examName: exam,
+                examDate: dateVal
+            };
+
+            saveStateToStorage();
+            document.getElementById('onboardingModal').classList.remove('visible');
+            
+            // Re-render
+            updateDashboardDOM();
+        }
+
+        // Reset system triggers
+        function showResetConfirm() {
+            document.getElementById('confirmModal').style.display = 'flex';
+        }
+
+        function closeResetConfirm() {
+            document.getElementById('confirmModal').style.display = 'none';
+        }
+
+        function resetSystem() {
+            localStorage.removeItem('study_planner_state');
+            appState = {
+                profile: null,
+                subjects: [],
+                tasks: [],
+                currentLang: appState.currentLang,
+                currentTab: 'tab-overview',
+                hudVisible: true,
+                hudMinimized: false,
+                mobHudExpanded: false
+            };
+            saveStateToStorage();
+            closeResetConfirm();
+            
+            // Clear lists in view immediately
+            document.getElementById('subjectGrid').innerHTML = '';
+            document.getElementById('taskListContainer').innerHTML = '';
+            document.getElementById('selTaskSubject').innerHTML = '<option value="">Choose Subject...</option>';
+            
+            // Reload page or force onboarding modal back
+            loadStateFromStorage();
+        }
+
+        // 3. Language & Translation Core Logic
+        function changeLanguage(lang) {
+            appState.currentLang = lang;
+            
+            // Toggle active styling
+            document.getElementById('btnEN').classList.toggle('active', lang === 'en');
+            document.getElementById('btnSI').classList.toggle('active', lang === 'si');
+
+            saveStateToStorage();
+            applyTranslations();
+            updateDashboardDOM();
+        }
+
+        function applyTranslations() {
+            const lang = appState.currentLang;
+            const dict = translations[lang];
+
+            // 1. Text components matching data-translate tags
+            document.querySelectorAll('[data-translate]').forEach(el => {
+                const key = el.getAttribute('data-translate');
+                if (dict[key]) {
+                    // Avoid wiping out icons when rewriting
+                    const iconEl = el.querySelector('i');
+                    if (iconEl) {
+                        el.innerHTML = '';
+                        el.appendChild(iconEl);
+                        el.appendChild(document.createTextNode(' ' + dict[key]));
+                    } else {
+                        el.textContent = dict[key];
+                    }
+                }
+            });
+
+            // 2. Input Placeholders translations
+            document.getElementById('txtSubjectName').placeholder = dict.subjectNamePlaceholder;
+            document.getElementById('txtTaskName').placeholder = dict.taskNamePlaceholder;
+            
+            const subjSelect = document.getElementById('selTaskSubject');
+            if (subjSelect.options[0]) {
+                subjSelect.options[0].text = dict.subjectNamePlaceholder + '...';
+            }
+        }
+
+        // 4. Calculations Engine (Days counter, time allocations)
+        function startCountdownTimer() {
+            setInterval(() => {
+                if (!appState.profile) return;
+
+                const examDateStr = appState.profile.examDate; // YYYY-MM-DD
+                const [year, month, day] = examDateStr.split('-');
+                const examTime = new Date(year, month - 1, day).getTime(); // local midnight
+                const now = new Date().getTime();
+                const distance = examTime - now;
+
+                if (distance < 0) {
+                    // Exam date has passed
+                    document.getElementById('daysVal').textContent = '00';
+                    document.getElementById('hoursVal').textContent = '00';
+                    document.getElementById('minsVal').textContent = '00';
+                    document.getElementById('secsVal').textContent = '00';
+
+                    document.getElementById('hudTimeVal').textContent = 'EXAM COMPLETED';
+                    document.getElementById('mobHudTimeVal').textContent = 'EXAM COMPLETED';
+                    document.getElementById('hudMinDays').textContent = '--';
+                    return;
+                }
+
+                // Time Calculations
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                // Format leading zeros
+                const format = (num) => String(num).padStart(2, '0');
+
+                // Main screen dashboard
+                document.getElementById('daysVal').textContent = format(days);
+                document.getElementById('hoursVal').textContent = format(hours);
+                document.getElementById('minsVal').textContent = format(minutes);
+                document.getElementById('secsVal').textContent = format(seconds);
+
+                // HUD widgets
+                const compactStr = `${days}d ${format(hours)}h ${format(minutes)}m`;
+                document.getElementById('hudTimeVal').textContent = compactStr;
+                document.getElementById('mobHudTimeVal').textContent = compactStr;
+                document.getElementById('hudMinDays').textContent = format(days);
+            }, 1000);
+        }
+
+        function calculateDaysRemaining() {
+            if (!appState.profile) return 0;
+            const examDateStr = appState.profile.examDate;
+            const [year, month, day] = examDateStr.split('-');
+            const examDate = new Date(year, month - 1, day);
+            const today = new Date();
+            today.setHours(0, 0, 0, 0); // Date comparison only
+            const diffTime = examDate - today;
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+            return diffDays > 0 ? diffDays : 0;
+        }
+
+        // 5. Subject Management (CRUD)
+        function addNewSubject() {
+            const nameInput = document.getElementById('txtSubjectName');
+            const marksInput = document.getElementById('txtPrevMarks');
+            const priorityInput = document.getElementById('selSubjectPriority');
+
+            const name = nameInput.value.trim();
+            const marksVal = parseInt(marksInput.value.trim());
+            const difficultyVal = parseInt(priorityInput.value) || 2;
+
+            if (!name || isNaN(marksVal) || marksVal < 0 || marksVal > 100) {
+                alert(appState.currentLang === 'en' ? 
+                    'Enter a valid subject name and marks between 0-100!' : 
+                    'කරුණාකර වලංගු විෂය නමක් සහ 0-100 අතර ලකුණක් ඇතුළත් කරන්න!');
+                return;
+            }
+
+            const newSubj = {
+                id: 'subj_' + Date.now(),
+                name: name,
+                prevMarks: marksVal,
+                difficulty: difficultyVal
+            };
+
+            appState.subjects.push(newSubj);
+            saveStateToStorage();
+            
+            // Clean inputs
+            nameInput.value = '';
+            marksInput.value = '';
+            priorityInput.value = '2'; // Reset to medium default
+
+            updateDashboardDOM();
+        }
+
+        function deleteSubject(subjId) {
+            // Remove from subjects list
+            appState.subjects = appState.subjects.filter(s => s.id !== subjId);
+            // Remove associated tasks as well
+            appState.tasks = appState.tasks.filter(t => t.subject !== subjId);
+            
+            saveStateToStorage();
+            updateDashboardDOM();
+        }
+
+        // 6. Timetable Tasks Scheduler (CRUD)
+        function addNewTask() {
+            const titleInput = document.getElementById('txtTaskName');
+            const dateInput = document.getElementById('txtTaskDate');
+            const subjSelect = document.getElementById('selTaskSubject');
+            const startInput = document.getElementById('txtStartTime');
+            const endInput = document.getElementById('txtEndTime');
+
+            const title = titleInput.value.trim();
+            const dateVal = dateInput.value;
+            const subjId = subjSelect.value;
+            const startTime = startInput.value;
+            const endTime = endInput.value;
+
+            if (!title || !dateVal || !subjId) {
+                alert(appState.currentLang === 'en' ? 
+                    'Please fill in at least Task Title, Date, and Select a Subject!' : 
+                    'කරුණාකර අවම වශයෙන් කාර්යයේ නම, දිනය සහ විෂය තෝරන්න!');
+                return;
+            }
+
+            const newTask = {
+                id: 'task_' + Date.now(),
+                title: title,
+                date: dateVal,
+                subject: subjId,
+                startTime: startTime || '--:--',
+                endTime: endTime || '--:--',
+                completed: false
+            };
+
+            appState.tasks.push(newTask);
+            // Sort tasks by date and start time
+            sortTasks();
+            
+            saveStateToStorage();
+
+            // Clear inputs
+            titleInput.value = '';
+            dateInput.value = '';
+            subjSelect.value = '';
+            startInput.value = '';
+            endInput.value = '';
+
+            updateDashboardDOM();
+        }
+
+        function toggleTaskStatus(taskId) {
+            const task = appState.tasks.find(t => t.id === taskId);
+            if (task) {
+                task.completed = !task.completed;
+                saveStateToStorage();
+                updateDashboardDOM();
+            }
+        }
+
+        function deleteTask(taskId) {
+            appState.tasks = appState.tasks.filter(t => t.id !== taskId);
+            saveStateToStorage();
+            updateDashboardDOM();
+        }
+
+        function sortTasks() {
+            appState.tasks.sort((a, b) => {
+                // Compare dates first
+                const dateCompare = new Date(a.date) - new Date(b.date);
+                if (dateCompare !== 0) return dateCompare;
+                // Then compare start times
+                return a.startTime.localeCompare(b.startTime);
+            });
+        }
+
+        // Helper to format 24h string into AM/PM
+        function formatTimeAMPM(timeStr) {
+            if (timeStr === '--:--' || !timeStr) return '--:--';
+            const [hours, minutes] = timeStr.split(':');
+            const hrs = parseInt(hours);
+            const ampm = hrs >= 12 ? 'PM' : 'AM';
+            const displayHrs = hrs % 12 || 12;
+            return `${displayHrs}:${minutes} ${ampm}`;
+        }
+
+        // Helper to format YYYY-MM-DD to cleaner relative string
+        function formatDatePretty(dateStr) {
+            const d = new Date(dateStr);
+            const options = { month: 'short', day: 'numeric' };
+            return d.toLocaleDateString(appState.currentLang === 'en' ? 'en-US' : 'si-LK', options);
+        }
+
+        // 7. Dynamic UI Layout Update / Rendering
+        function updateDashboardDOM() {
+            if (!appState.profile) return;
+
+            const lang = appState.currentLang;
+            const dict = translations[lang];
+
+            // Setup Header / Onboarding Info Displays
+            document.getElementById('dashboardStudentName').textContent = appState.profile.studentName;
+            document.getElementById('dashboardExamTitle').textContent = appState.profile.examName;
+
+            // Calculations
+            const daysLeft = calculateDaysRemaining();
+            const subjectCount = appState.subjects.length;
+            
+            let daysPerSub = '-';
+            if (subjectCount > 0) {
+                const calc = (daysLeft / subjectCount).toFixed(1);
+                daysPerSub = `${calc} ${lang === 'en' ? 'Days (Avg)' : 'දින (සාමාන්‍ය)'}`;
+            }
+
+            document.getElementById('dashboardDaysPerSubj').textContent = daysPerSub;
+            document.getElementById('hudDaysPerSubjVal').textContent = daysPerSub;
+            document.getElementById('mobHudDaysPerSubj').textContent = daysPerSub;
+
+            // Subject Count badge
+            document.getElementById('lblSubjectCount').textContent = `${subjectCount} ${lang === 'en' ? 'Subjects' : 'විෂයන්'}`;
+            document.getElementById('hudTotalSubjVal').textContent = subjectCount;
+
+            // Populate Subject Selector in Task Scheduler Form
+            const subjSelect = document.getElementById('selTaskSubject');
+            const currentSelectedValue = subjSelect.value;
+            
+            // Retain default option
+            subjSelect.innerHTML = `<option value="">${dict.subjectNamePlaceholder}...</option>`;
+            appState.subjects.forEach(subj => {
+                const opt = document.createElement('option');
+                opt.value = subj.id;
+                opt.textContent = subj.name;
+                subjSelect.appendChild(opt);
+            });
+            subjSelect.value = currentSelectedValue;
+
+            // RENDER SUBJECT LISTS
+            renderSubjectsList(daysLeft);
+
+            // RENDER CATEGORY ANALYZER WIDGETS
+            renderSubjectCategories();
+
+            // RENDER DAILY TASKS LIST
+            renderTasksList();
+        }
+
+        // Render subject planning cards
+        function renderSubjectsList(daysLeft) {
+            const container = document.getElementById('subjectGrid');
+            container.innerHTML = '';
+
+            const lang = appState.currentLang;
+            const dict = translations[lang];
+
+            if (appState.subjects.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align: center; color: #64748b; padding: 20px; font-style: italic; font-size: 0.9rem;">
+                        ${dict.noSubjects}
+                    </div>
+                `;
+                return;
+            }
+
+            // Calculate total weight for subject days division
+            let totalWeight = 0;
+            appState.subjects.forEach(s => {
+                totalWeight += parseInt(s.difficulty) || 2;
+            });
+
+            appState.subjects.forEach(subj => {
+                const marks = subj.prevMarks;
+                const weight = parseInt(subj.difficulty) || 2;
+                
+                let classificationClass = '';
+                let borderGlowClass = '';
+                let effortLabel = '';
+
+                // Categorize performance & trigger neon glow classes
+                if (marks < 50) {
+                    classificationClass = 'badge-weak';
+                    borderGlowClass = 'glow-red-pulse'; // Glowing red alert pulse!
+                    effortLabel = dict.highEffort;
+                } else if (marks <= 75) {
+                    classificationClass = 'badge-medium';
+                    effortLabel = dict.mediumEffort;
+                } else {
+                    classificationClass = 'badge-strong';
+                    effortLabel = dict.lowEffort;
+                }
+
+                // Weighted allocation calculations
+                const calcAllocated = totalWeight > 0 ? (daysLeft * (weight / totalWeight)).toFixed(1) : 0;
+                
+                // Priority descriptor text
+                let priorityText = '';
+                if (weight === 1) priorityText = dict.priorityLow.split(' ')[0];
+                else if (weight === 3) priorityText = dict.priorityHigh.split(' ')[0];
+                else priorityText = dict.priorityMedium.split(' ')[0];
+
+                const cardHtml = `
+                    <div class="subject-card ${borderGlowClass}">
+                        <div class="subject-info">
+                            <div class="subj-name">${subj.name} <span style="font-size: 0.75rem; color: var(--neon-cyan); opacity: 0.85;">(${priorityText})</span></div>
+                            <div class="subj-stats">
+                                <span class="badge ${classificationClass}">${marks}%</span>
+                                <span>${dict.prevMarksLabel.split('/')[0]}: <strong>${marks}</strong></span>
+                            </div>
+                            <div style="font-size: 0.75rem; color: #64748b; margin-top: 4px;">
+                                <i class="fa-solid fa-gauge-high"></i> ${effortLabel}
+                            </div>
+                        </div>
+                        <div class="subject-actions">
+                            <div class="subj-calc-days">${calcAllocated}d</div>
+                            <button class="delete-btn" onclick="deleteSubject('${subj.id}')" title="Delete Subject">
+                                <i class="fa-regular fa-trash-can"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                container.insertAdjacentHTML('beforeend', cardHtml);
+            });
+        }
+
+        // Categorize into Weak/Average/Strong cards for analysis
+        function renderSubjectCategories() {
+            const weakList = document.getElementById('analysisWeakList');
+            const mediumList = document.getElementById('analysisMediumList');
+            const strongList = document.getElementById('analysisStrongList');
+
+            weakList.innerHTML = '';
+            mediumList.innerHTML = '';
+            strongList.innerHTML = '';
+
+            let absoluteWeakest = null;
+            let lowestMarks = 101;
+
+            appState.subjects.forEach(subj => {
+                const marks = subj.prevMarks;
+                
+                // Track weakest subject overall to feed the HUD display
+                if (marks < lowestMarks) {
+                    lowestMarks = marks;
+                    absoluteWeakest = subj;
+                }
+
+                const itemHtml = `
+                    <div class="analysis-item" style="border-left-color: ${marks < 50 ? 'var(--neon-red)' : (marks <= 75 ? 'var(--neon-orange)' : 'var(--neon-green)')}">
+                        <span style="font-weight:600; color:#cbd5e1;">${subj.name}</span>
+                        <span style="font-weight:700; color: #fff;">${marks}%</span>
+                    </div>
+                `;
+
+                if (marks < 50) {
+                    weakList.insertAdjacentHTML('beforeend', itemHtml);
+                } else if (marks <= 75) {
+                    mediumList.insertAdjacentHTML('beforeend', itemHtml);
+                } else {
+                    strongList.insertAdjacentHTML('beforeend', itemHtml);
+                }
+            });
+
+            // Update Critical HUD cards based on analysis calculations
+            const lang = appState.currentLang;
+            const dict = translations[lang];
+
+            if (absoluteWeakest && absoluteWeakest.prevMarks < 50) {
+                // Show critical subject alert in HUD
+                document.getElementById('hudAlertCard').style.display = 'flex';
+                document.getElementById('mobHudAlertCard').style.display = 'flex';
+                
+                document.getElementById('hudWeakSubjName').textContent = absoluteWeakest.name;
+                document.getElementById('hudWeakSubjMarks').textContent = `${absoluteWeakest.prevMarks}%`;
+                document.getElementById('mobHudWeakSubj').textContent = `${absoluteWeakest.name} (${absoluteWeakest.prevMarks}%)`;
+            } else {
+                // If there are no subjects or all subjects are average/strong
+                document.getElementById('hudAlertCard').style.display = 'none';
+                document.getElementById('mobHudAlertCard').style.display = 'none';
+            }
+
+            // Fallbacks for empty category lists
+            const noDataMsg = `<div style="text-align: center; color: #475569; font-size: 0.75rem; padding: 10px;">- No Data -</div>`;
+            if (weakList.children.length === 0) weakList.innerHTML = noDataMsg;
+            if (mediumList.children.length === 0) mediumList.innerHTML = noDataMsg;
+            if (strongList.children.length === 0) strongList.innerHTML = noDataMsg;
+        }
+
+        // Render Tasks Scheduler List
+        function renderTasksList() {
+            const container = document.getElementById('taskListContainer');
+            container.innerHTML = '';
+
+            const lang = appState.currentLang;
+            const dict = translations[lang];
+
+            if (appState.tasks.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align: center; color: #64748b; padding: 25px; font-style: italic; font-size: 0.9rem;">
+                        ${dict.noTasks}
+                    </div>
+                `;
+                document.getElementById('lblTaskProgress').textContent = `0/0 ${lang === 'en' ? 'Tasks' : 'වැඩ'}`;
+                return;
+            }
+
+            let doneCount = 0;
+            appState.tasks.forEach(task => {
+                if (task.completed) doneCount++;
+
+                // Retrieve subject details
+                const subj = appState.subjects.find(s => s.id === task.subject);
+                const subjName = subj ? subj.name : 'Subject';
+
+                const cardHtml = `
+                    <div class="task-card ${task.completed ? 'completed' : ''}">
+                        <div class="task-left">
+                            <div class="task-checkbox" onclick="toggleTaskStatus('${task.id}')">
+                                <i class="fa-solid fa-check"></i>
+                            </div>
+                            <div class="task-details">
+                                <div class="task-title-text">${task.title}</div>
+                                <div class="task-meta-text">
+                                    <span style="color: var(--neon-cyan);"><i class="fa-solid fa-book-open"></i> ${subjName}</span>
+                                    <span><i class="fa-solid fa-calendar"></i> ${formatDatePretty(task.date)}</span>
+                                    <span class="task-time-badge"><i class="fa-regular fa-clock"></i> ${formatTimeAMPM(task.startTime)} - ${formatTimeAMPM(task.endTime)}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="delete-btn" onclick="deleteTask('${task.id}')" title="Delete Task">
+                            <i class="fa-regular fa-trash-can"></i>
+                        </button>
+                    </div>
+                `;
+                container.insertAdjacentHTML('beforeend', cardHtml);
+            });
+
+            // Update tasks checklist stats progress
+            document.getElementById('lblTaskProgress').textContent = `${doneCount}/${appState.tasks.length} ${lang === 'en' ? 'Done' : 'නිමයි'}`;
+        }
+
+        // 8. Draggable HUD Widget Logic (Desktop mouse, touch boundary checks)
+        function setupDraggableWidget() {
+            const widget = document.getElementById('desktopWidget');
+            const handle = document.getElementById('hudDragHandle');
+            
+            let isDragging = false;
+            let startX, startY;
+            let initialX, initialY;
+
+            // Load saved positions
+            const savedPos = localStorage.getItem('study_planner_hud_pos');
+            if (savedPos) {
+                try {
+                    const pos = JSON.parse(savedPos);
+                    widget.style.left = pos.left;
+                    widget.style.top = pos.top;
+                    widget.style.bottom = 'auto';
+                    widget.style.right = 'auto';
+                } catch(e) {}
+            }
+
+            // Mouse Drag Listeners
+            handle.addEventListener('mousedown', dragStart);
+            document.addEventListener('mousemove', dragMove);
+            document.addEventListener('mouseup', dragEnd);
+
+            // Touch Drag Listeners (Mobile compatibility / tablets)
+            handle.addEventListener('touchstart', dragStart, {passive: false});
+            document.addEventListener('touchmove', dragMove, {passive: false});
+            document.addEventListener('touchend', dragEnd);
+
+            function dragStart(e) {
+                // Ignore if clicked minimized or window control buttons
+                if (e.target.closest('.hud-window-controls') || appState.hudMinimized) return;
+                
+                isDragging = true;
+                widget.style.cursor = 'grabbing';
+                
+                const clientX = e.type.startsWith('touch') ? e.touches[0].clientX : e.clientX;
+                const clientY = e.type.startsWith('touch') ? e.touches[0].clientY : e.clientY;
+                
+                const rect = widget.getBoundingClientRect();
+                startX = clientX - rect.left;
+                startY = clientY - rect.top;
+                
+                if (e.type.startsWith('touch')) e.preventDefault();
+            }
+
+            function dragMove(e) {
+                if (!isDragging) return;
+                
+                const clientX = e.type.startsWith('touch') ? e.touches[0].clientX : e.clientX;
+                const clientY = e.type.startsWith('touch') ? e.touches[0].clientY : e.clientY;
+                
+                let x = clientX - startX;
+                let y = clientY - startY;
+
+                // Screen boundaries restriction
+                const borderOffset = 10;
+                x = Math.max(borderOffset, Math.min(window.innerWidth - widget.offsetWidth - borderOffset, x));
+                y = Math.max(borderOffset, Math.min(window.innerHeight - widget.offsetHeight - borderOffset, y));
+
+                widget.style.left = x + 'px';
+                widget.style.top = y + 'px';
+                widget.style.bottom = 'auto';
+                widget.style.right = 'auto';
+                
+                if (e.type.startsWith('touch')) e.preventDefault();
+            }
+
+            function dragEnd() {
+                if (!isDragging) return;
+                isDragging = false;
+                widget.style.cursor = 'grab';
+
+                // Save custom coordinates
+                const position = {
+                    left: widget.style.left,
+                    top: widget.style.top
+                };
+                localStorage.setItem('study_planner_hud_pos', JSON.stringify(position));
+            }
+        }
+
+        // Widget HUD Controller state switches
+        function toggleHudVisibility() {
+            appState.hudVisible = !appState.hudVisible;
+            saveStateToStorage();
+            syncHudDOMStates();
+        }
+
+        function toggleHudMinimize() {
+            appState.hudMinimized = !appState.hudMinimized;
+            saveStateToStorage();
+            syncHudDOMStates();
+        }
+
+        function toggleMobileHudExpand() {
+            appState.mobHudExpanded = !appState.mobHudExpanded;
+            const mobileWidget = document.getElementById('mobileWidget');
+            const chevron = document.getElementById('mobileChevron');
+            
+            if (appState.mobHudExpanded) {
+                mobileWidget.classList.add('expanded');
+                chevron.className = 'fa-solid fa-chevron-down';
+            } else {
+                mobileWidget.classList.remove('expanded');
+                chevron.className = 'fa-solid fa-chevron-up';
+            }
+        }
+
+        function syncHudDOMStates() {
+            const desktopWidget = document.getElementById('desktopWidget');
+            const mobileWidget = document.getElementById('mobileWidget');
+            const launcher = document.getElementById('hudLauncher');
+            const toggleBtn = document.getElementById('btnToggleHud');
+            const minBtn = document.getElementById('hudMinBtn');
+
+            // Hide/Show widgets
+            if (appState.hudVisible) {
+                desktopWidget.classList.remove('hidden');
+                mobileWidget.classList.remove('hidden');
+                launcher.classList.remove('visible');
+                toggleBtn.classList.remove('neon-btn-red');
+            } else {
+                desktopWidget.classList.add('hidden');
+                mobileWidget.classList.add('hidden');
+                launcher.classList.add('visible');
+                toggleBtn.classList.add('neon-btn-red');
+            }
+
+            // Sync Minimized status
+            if (appState.hudMinimized) {
+                desktopWidget.classList.add('minimized');
+                minBtn.innerHTML = '<i class="fa-regular fa-window-restore"></i>';
+            } else {
+                desktopWidget.classList.remove('minimized');
+                minBtn.innerHTML = '<i class="fa-regular fa-window-minimize"></i>';
+            }
+        }
+
+        // Particle background network system
+        function initBackgroundParticles() {
+            const canvas = document.getElementById('bg-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            
+            let particles = [];
+            const particleCount = 45; // Performance-safe number of nodes
+            
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            
+            window.addEventListener('resize', resize);
+            resize();
+            
+            class Particle {
+                constructor() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height;
+                    this.vx = (Math.random() - 0.5) * 0.3;
+                    this.vy = (Math.random() - 0.5) * 0.3;
+                    this.radius = Math.random() * 2 + 1;
+                    
+                    // Alternating cyan/purple neon colors
+                    this.color = Math.random() > 0.5 ? 
+                        `rgba(0, 242, 254, ${Math.random() * 0.25 + 0.15})` : 
+                        `rgba(191, 85, 236, ${Math.random() * 0.25 + 0.15})`;
+                }
+                
+                update() {
+                    this.x += this.vx;
+                    this.y += this.vy;
+                    
+                    // Bounce off boundaries
+                    if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+                    if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+                }
+                
+                draw() {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = this.color;
+                    ctx.fill();
+                }
+            }
+            
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Particle());
+            }
+            
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                
+                // Draw connecting constellation lines
+                for (let i = 0; i < particles.length; i++) {
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const dx = particles[i].x - particles[j].x;
+                        const dy = particles[i].y - particles[j].y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+                        
+                        if (dist < 110) {
+                            ctx.beginPath();
+                            ctx.moveTo(particles[i].x, particles[i].y);
+                            ctx.lineTo(particles[j].x, particles[j].y);
+                            // Fade out lines as particles drift further apart
+                            const alpha = (110 - dist) / 110 * 0.08;
+                            ctx.strokeStyle = `rgba(0, 242, 254, ${alpha})`;
+                            ctx.lineWidth = 0.5;
+                            ctx.stroke();
+                        }
+                    }
+                }
+                
+                // Update and draw nodes
+                particles.forEach(p => {
+                    p.update();
+                    p.draw();
+                });
+                
+                requestAnimationFrame(animate);
+            }
+            
+            animate();
+        }
+    </script>
+</body>
+</html>
